@@ -1,4 +1,20 @@
+import { useState } from "react";
+import useLike from "../../../services/LikeService.jsx";
+import Error from "../../Error.jsx";
+
 export default function Comment({ comment }) {
+  const [hasLiked, setHasLiked] = useState(comment.has_liked);
+  const [likesCount, setLikesCount] = useState(comment.likes_count);
+  const [error, setError] = useState("");
+
+  const { handleLike } = useLike({
+    likeableType: "comment",
+    likeableId: comment.id,
+    setHasLiked,
+    setLikesCount,
+    setError,
+  });
+
   return (
     <div className="_comment_main mt-2">
       <div className="_comment_image">
@@ -26,7 +42,10 @@ export default function Comment({ comment }) {
           </div>
           <div className="_total_reactions">
             <div className="_total_react">
-              <span className="_reaction_like">
+              <span
+                className={`_reaction_like${hasLiked ? " disabled" : ""}`}
+                onClick={handleLike}
+              >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="16"
@@ -43,13 +62,15 @@ export default function Comment({ comment }) {
                 </svg>
               </span>
             </div>
-            <span className="_total">198</span>
+            <span className="_total">{likesCount}</span>
           </div>
           <div className="_comment_reply">
             <div className="_comment_reply_num">
               <ul className="_comment_reply_list">
                 <li>
-                  <span>Like.</span>
+                  <span onClick={handleLike}>
+                    {hasLiked ? "Unlike." : "Like."}
+                  </span>
                 </li>
                 <li>
                   <span>Reply.</span>
@@ -60,6 +81,7 @@ export default function Comment({ comment }) {
               </ul>
             </div>
           </div>
+          <Error message={error} className="p-2" />
         </div>
         <div className="_feed_inner_comment_box">
           <form className="_feed_inner_comment_box_form">

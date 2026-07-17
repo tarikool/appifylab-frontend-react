@@ -30,6 +30,6 @@ export default function useLogin() {
     password,
     setPassword,
     error,
-    handleSubmit
+    handleSubmit,
   };
 }

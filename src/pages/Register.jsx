@@ -148,7 +148,7 @@ export default function Register() {
                       </div>
                     </div>
                   </div>
-                  <Error className="mt-2" message={error}/>
+                  <Error className="mt-2" message={error} />
                   <div className="row">
                     <div className="col-lg-12 col-md-12 col-xl-12 col-sm-12">
                       <div className="_social_registration_form_btn _mar_t40 _mar_b60">

@@ -2,7 +2,7 @@ import { useCreatePost } from "../../services/PostService";
 import Error from "../Error";
 import Success from "../Success.jsx";
 
-export default function CreatePost() {
+export default function CreatePost({ setPosts }) {
   const {
     body,
     setBody,
@@ -13,7 +13,7 @@ export default function CreatePost() {
     error,
     success,
     handleSubmit,
-  } = useCreatePost();
+  } = useCreatePost(setPosts);
 
   return (
     <form

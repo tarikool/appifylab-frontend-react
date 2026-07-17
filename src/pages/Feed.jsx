@@ -1,11 +1,13 @@
 import Navbar from "../components/Feed/Navbar.jsx";
 import CreatePost from "../components/Feed/CreatePost.jsx";
 import Post from "../components/Feed/Post.jsx";
-import { usePosts } from "../services/PostService.js";
+import { getPosts } from "../services/PostService.js";
 import Error from "../components/Error.jsx";
+import {useState} from "react";
 
 export default function Feed() {
-  const { posts, error } = usePosts();
+  const [posts, setPosts] = useState([]);
+  const { error, nextPageUrl, loadMore } = getPosts(setPosts);
 
   return (
     <>
@@ -18,11 +20,16 @@ export default function Feed() {
                 <div className="col-xl-6 col-lg-6 col-md-12 col-sm-12">
                   <div className="_layout_middle_wrap">
                     <div className="_layout_middle_inner">
-                      <CreatePost />
+                      <CreatePost setPosts={setPosts} />
                       <Error message={error} />
                       {posts.map((post) => (
                         <Post key={post.id} post={post} />
                       ))}
+                      {nextPageUrl && (
+                        <button type="button" onClick={loadMore}>
+                          Show more
+                        </button>
+                      )}
                     </div>
                   </div>
                 </div>

@@ -1,16 +1,19 @@
 import { useEffect, useState } from "react";
 import axiosClient from "../lib/axiosClient";
 
-export function usePosts() {
-  const [posts, setPosts] = useState([]);
+export function getPosts(setPosts) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [nextPageUrl, setNextPageUrl] = useState(null);
 
-  useEffect(() => {
+  function fetchPosts(url, append) {
+    setLoading(true);
+
     axiosClient
-      .get("/posts")
+      .get(url)
       .then((res) => {
-        setPosts(res.data.data);
+        setPosts((prev) => (append ? [...prev, ...res.data.data] : res.data.data));
+        setNextPageUrl(res.data.links.next);
       })
       .catch((err) => {
         setError(err.response?.data?.message ?? "Something went wrong.");
@@ -18,12 +21,20 @@ export function usePosts() {
       .finally(() => {
         setLoading(false);
       });
+  }
+
+  useEffect(() => {
+    fetchPosts("/posts", false);
   }, []);
 
-  return { posts, loading, error };
+  function loadMore() {
+    fetchPosts(nextPageUrl, true);
+  }
+
+  return { loading, error, nextPageUrl, loadMore };
 }
 
-export function useCreatePost() {
+export function useCreatePost(setPosts) {
   const [body, setBody] = useState("");
   const [image, setImage] = useState(null);
   const [visibility, setVisibility] = useState("");
@@ -48,7 +59,8 @@ export function useCreatePost() {
         setBody("");
         setVisibility("");
         setImage(null);
-        setSuccess(res?.data?.message || "Posted successfully");
+        setSuccess("Posted successfully");
+        setPosts((prev) => [res.data.data, ...prev]);
       })
       .catch((err) => {
         setError(err.response?.data?.message ?? "Something went wrong.");

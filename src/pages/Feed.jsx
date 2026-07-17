@@ -1,8 +1,12 @@
 import Navbar from "../components/Feed/Navbar.jsx";
 import CreatePost from "../components/Feed/CreatePost.jsx";
 import Post from "../components/Feed/Post.jsx";
+import { usePosts } from "../services/PostService.js";
+import Error from "../components/Error.jsx";
 
 export default function Feed() {
+  const { posts, error } = usePosts();
+
   return (
     <>
       <div className="_layout _layout_main_wrapper">
@@ -15,7 +19,10 @@ export default function Feed() {
                   <div className="_layout_middle_wrap">
                     <div className="_layout_middle_inner">
                       <CreatePost />
-                      <Post />
+                      <Error message={error} />
+                      {posts.map((post) => (
+                        <Post key={post.id} post={post} />
+                      ))}
                     </div>
                   </div>
                 </div>

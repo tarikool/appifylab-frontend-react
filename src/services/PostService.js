@@ -1,5 +1,27 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import axiosClient from "../lib/axiosClient";
+
+export function usePosts() {
+  const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    axiosClient
+      .get("/posts")
+      .then((res) => {
+        setPosts(res.data.data);
+      })
+      .catch((err) => {
+        setError(err.response?.data?.message ?? "Something went wrong.");
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, []);
+
+  return { posts, loading, error };
+}
 
 export function useCreatePost() {
   const [body, setBody] = useState("");

@@ -12,7 +12,9 @@ export function getPosts(setPosts) {
     axiosClient
       .get(url)
       .then((res) => {
-        setPosts((prev) => (append ? [...prev, ...res.data.data] : res.data.data));
+        setPosts((prev) =>
+          append ? [...prev, ...res.data.data] : res.data.data,
+        );
         setNextPageUrl(res.data.links.next);
       })
       .catch((err) => {

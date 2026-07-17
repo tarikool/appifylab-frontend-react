@@ -3,7 +3,7 @@ import CreatePost from "../components/Feed/CreatePost.jsx";
 import Post from "../components/Feed/Post.jsx";
 import { getPosts } from "../services/PostService.js";
 import Error from "../components/Error.jsx";
-import {useState} from "react";
+import { useState } from "react";
 
 export default function Feed() {
   const [posts, setPosts] = useState([]);

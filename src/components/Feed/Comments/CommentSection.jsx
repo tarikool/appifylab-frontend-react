@@ -8,7 +8,7 @@ export default function CommentSection({
   replyCommentId,
   setReplyCommentId,
 }) {
-  const [comments, setComments] = useState([post?.default_comment || ""]);
+  const [comments, setComments] = useState(post.comments ?? []);
   const { loadMore, nextPageUrl } = getComments(post.id, setComments);
 
   return (

@@ -9,12 +9,23 @@ export default function CommentSection({
   setReplyCommentId,
 }) {
   const [comments, setComments] = useState(post.comments ?? []);
-  const { loadMore, nextPageUrl } = getComments(post.id, setComments);
+  const [excludeComments, setExcludeComments] = useState(
+    post?.comments?.map((comment) => comment.id) ?? [],
+  );
+  const { loadMore, nextPageUrl } = getComments({
+    postId: post.id,
+    setComments,
+    excludeComments,
+  });
 
   return (
     <>
       <div className="_feed_inner_timeline_cooment_area">
-        <CreateComment postId={post.id} setComments={setComments} />
+        <CreateComment
+          postId={post.id}
+          setComments={setComments}
+          setExcludeComments={setExcludeComments}
+        />
       </div>
       <div className="_timline_comment_main">
         {nextPageUrl && (

@@ -2,11 +2,16 @@ import { useCreateComment } from "../../../services/CommentService.js";
 import Error from "../../Error.jsx";
 import SubmitBtn from "./SubmitBtn.jsx";
 
-export default function CreateComment({ postId, setComments }) {
-  const { body, setBody, error, handleSubmit } = useCreateComment(
+export default function CreateComment({
+  postId,
+  setComments,
+  setExcludeComments,
+}) {
+  const { body, setBody, error, handleSubmit } = useCreateComment({
     postId,
     setComments,
-  );
+    setExcludeComments,
+  });
 
   return (
     <>

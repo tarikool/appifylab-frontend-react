@@ -1,7 +1,7 @@
 import { useState } from "react";
 import axiosClient from "../lib/axiosClient";
 
-export function getComments(postId, setComments) {
+export function getComments({ postId, setComments, excludeComments }) {
   const [nextPageUrl, setNextPageUrl] = useState(`/${postId}/comments`);
   const [error, setError] = useState(null);
   function loadMore() {
@@ -10,7 +10,10 @@ export function getComments(postId, setComments) {
     axiosClient
       .get(nextPageUrl)
       .then((res) => {
-        setComments((prev) => [...prev, ...res.data.data]);
+        const newComments = res.data.data?.filter(
+          (comment) => !excludeComments.includes(comment.id),
+        );
+        setComments((prev) => [...prev, ...newComments]);
         setNextPageUrl(res.data.links.next);
       })
       .catch((err) => {
@@ -21,7 +24,7 @@ export function getComments(postId, setComments) {
   return { error, nextPageUrl, loadMore };
 }
 
-export function useCreateComment(postId, setComments) {
+export function useCreateComment({ postId, setComments, setExcludeComments }) {
   const [body, setBody] = useState("");
   const [error, setError] = useState(null);
 
@@ -33,7 +36,8 @@ export function useCreateComment(postId, setComments) {
       .post(`/${postId}/comments`, { body })
       .then((res) => {
         setBody("");
-        setComments((prev) => [...prev, res.data.data]);
+        setComments((prev) => [res.data.data, ...prev]);
+        setExcludeComments((prev) => [res.data.data.id, ...prev]);
       })
       .catch((err) => {
         setError(err.response?.data?.message ?? "Something went wrong.");

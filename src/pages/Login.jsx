@@ -2,9 +2,17 @@ import { Link } from "react-router-dom";
 import useLogin from "../services/LoginService.js";
 import Error from "../components/Error.jsx";
 
+const DEMO_EMAIL = "rabbi@gmail.com";
+const DEMO_PASSWORD = "password";
+
 export default function Login() {
   const { email, setEmail, password, setPassword, error, handleSubmit } =
     useLogin();
+
+  function fillDemoLogin() {
+    setEmail(DEMO_EMAIL);
+    setPassword(DEMO_PASSWORD);
+  }
 
   return (
     <section className="_social_login_wrapper _layout_main_wrapper">
@@ -43,7 +51,7 @@ export default function Login() {
                 <p className="_social_login_content_para _mar_b8">
                   Welcome back
                 </p>
-                <h4 className="_social_login_content_title _titl4 _mar_b50">
+                <h4 className="_social_login_content_title _titl4 _mar_b8">
                   Login to your account
                 </h4>
                 <form className="_social_login_form" onSubmit={handleSubmit}>
@@ -80,13 +88,21 @@ export default function Login() {
                   <Error message={error} />
                   <div className="row">
                     <div className="col-lg-12 col-md-12 col-xl-12 col-sm-12">
-                      <div className="_social_login_form_btn _mar_t40 _mar_b60">
+                      <div className="_social_login_form_btn _mar_t40 mb-4">
                         <button
                           type="submit"
                           className="_social_login_form_btn_link _btn1"
                         >
                           Login now
                         </button>
+                      </div>
+                    </div>
+
+                    <div className="col-lg-12 col-md-12 col-xl-12 col-sm-12">
+                      <div className="_social_login_form_btn _mar_b60">
+                        <a href="#" onClick={fillDemoLogin}>
+                          Demo login
+                        </a>
                       </div>
                     </div>
                   </div>

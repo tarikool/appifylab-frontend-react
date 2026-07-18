@@ -5,7 +5,7 @@ import PostReact from "./React/PostReact.jsx";
 
 const MAX_BODY = 200;
 
-export default function Post({ post }) {
+export default function Post({ post, replyCommentId, setReplyCommentId }) {
   const [expanded, setExpanded] = useState(false);
   const [likesCount, setLikesCount] = useState(post.likes_count);
   const [commentsCount, setCommentsCount] = useState(post.comments_count);
@@ -78,7 +78,11 @@ export default function Post({ post }) {
 
       <Error message={error} className="p-4" />
 
-      <CommentSection post={post} />
+      <CommentSection
+        post={post}
+        replyCommentId={replyCommentId}
+        setReplyCommentId={setReplyCommentId}
+      />
     </div>
   );
 }

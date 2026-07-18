@@ -3,7 +3,11 @@ import { getComments } from "../../../services/CommentService.js";
 import Comment from "./Comment.jsx";
 import CreateComment from "./CreateComment.jsx";
 
-export default function CommentSection({ post }) {
+export default function CommentSection({
+  post,
+  replyCommentId,
+  setReplyCommentId,
+}) {
   const [comments, setComments] = useState([post?.default_comment || ""]);
   const { loadMore, nextPageUrl } = getComments(post.id, setComments);
 
@@ -26,7 +30,14 @@ export default function CommentSection({ post }) {
         )}
         {comments.map(
           (comment) =>
-            comment && <Comment key={comment.id} comment={comment} />,
+            comment && (
+              <Comment
+                key={comment.id}
+                comment={comment}
+                replyCommentId={replyCommentId}
+                setReplyCommentId={setReplyCommentId}
+              />
+            ),
         )}
       </div>
     </>

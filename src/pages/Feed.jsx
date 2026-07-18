@@ -7,6 +7,7 @@ import { useState } from "react";
 
 export default function Feed() {
   const [posts, setPosts] = useState([]);
+  const [replyCommentId, setReplyCommentId] = useState(null);
   const { error, nextPageUrl, loadMore } = getPosts(setPosts);
 
   return (
@@ -23,7 +24,12 @@ export default function Feed() {
                       <CreatePost setPosts={setPosts} />
                       <Error message={error} />
                       {posts.map((post) => (
-                        <Post key={post.id} post={post} />
+                        <Post
+                          key={post.id}
+                          post={post}
+                          replyCommentId={replyCommentId}
+                          setReplyCommentId={setReplyCommentId}
+                        />
                       ))}
                       {nextPageUrl && (
                         <button type="button" onClick={loadMore}>

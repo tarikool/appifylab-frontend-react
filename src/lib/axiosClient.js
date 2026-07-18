@@ -13,5 +13,17 @@ axiosClient.interceptors.request.use((config) => {
   }
   return config;
 });
+axiosClient.interceptors.response.use(
+    function (response) {
+        return response;
+    },
+    function (error) {
+        if (error.response?.status === 401) {
+            Cookies.remove("auth_token");
+            window.location.href = "/login";
+        }
+        return Promise.reject(error);
+    }
+);
 
 export default axiosClient;

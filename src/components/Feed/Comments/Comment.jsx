@@ -1,7 +1,7 @@
 import { useState } from "react";
 import useLike from "../../../services/LikeService.jsx";
 import Error from "../../Error.jsx";
-import Reply from "./Replies/Reply.jsx";
+import ReplyBox from "./Replies/ReplyBox.jsx";
 import ReplyList from "./Replies/ReplyList.jsx";
 
 export default function Comment({
@@ -88,7 +88,7 @@ export default function Comment({
           <Error message={error} className="p-2" />
         </div>
         {showReplyBox && (
-          <Reply
+          <ReplyBox
             setReplies={setReplies}
             commentId={replyCommentId}
             setReplyCommentId={setReplyCommentId}

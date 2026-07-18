@@ -33,12 +33,7 @@ export function getReplies({
   return { error, nextPageUrl, loadMore };
 }
 
-export function useSubmitReply({
-  commentId,
-  setReplies,
-  setExcludeReplies,
-  setReplyCommentId,
-}) {
+export function useSubmitReply({ commentId, setReplies, setReplyCommentId }) {
   const [body, setBody] = useState("");
   const [error, setError] = useState(null);
 
@@ -51,7 +46,6 @@ export function useSubmitReply({
       .then((res) => {
         setBody("");
         setReplies((prev) => [res.data.data, ...prev]);
-        setExcludeReplies((prev) => [res.data.data.id, ...prev]);
         setReplyCommentId(null);
       })
       .catch((err) => {

@@ -1,6 +1,4 @@
-import { useState } from "react";
 import { getReplies } from "../../../../services/ReplyService.js";
-import Comment from "../Comment.jsx";
 import Reply from "./Reply.jsx";
 
 export default function ReplyList({
@@ -22,11 +20,12 @@ export default function ReplyList({
   return (
     <>
       {replies.map((reply) => (
-        <Comment
+        <Reply
           key={reply.id}
-          comment={reply}
+          reply={reply}
           replyCommentId={replyCommentId}
           setReplyCommentId={setReplyCommentId}
+          setReplies={setReplies}
         />
       ))}
       {replies.length >= 2 && nextPageUrl && (

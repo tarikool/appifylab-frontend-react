@@ -23,7 +23,7 @@ export default function Post({ post, replyCommentId, setReplyCommentId }) {
           <div className="_feed_inner_timeline_post_box">
             <div className="_feed_inner_timeline_post_box_image">
               <img
-                src="/assets/images/post_img.png"
+                src="/assets/images/default.jpg"
                 alt=""
                 className="_post_img"
               />

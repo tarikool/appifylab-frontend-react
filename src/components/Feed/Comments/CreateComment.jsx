@@ -5,12 +5,12 @@ import SubmitBtn from "./SubmitBtn.jsx";
 export default function CreateComment({
   postId,
   setComments,
-  setExcludeComments,
+  setStaleComments,
 }) {
   const { body, setBody, error, handleSubmit } = useCreateComment({
     postId,
     setComments,
-    setExcludeComments,
+    setStaleComments,
   });
 
   return (

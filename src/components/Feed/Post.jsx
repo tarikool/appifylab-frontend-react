@@ -1,5 +1,5 @@
 import { useState } from "react";
-import CommentSection from "./Comments/CommentSection.jsx";
+import CommentList from "./Comments/CommentList.jsx";
 import Error from "../Error.jsx";
 import PostReact from "./React/PostReact.jsx";
 
@@ -78,7 +78,7 @@ export default function Post({ post, replyCommentId, setReplyCommentId }) {
 
       <Error message={error} className="p-4" />
 
-      <CommentSection
+      <CommentList
         post={post}
         replyCommentId={replyCommentId}
         setReplyCommentId={setReplyCommentId}

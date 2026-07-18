@@ -2,6 +2,7 @@ import { useState } from "react";
 import useLike from "../../../services/LikeService.jsx";
 import Error from "../../Error.jsx";
 import Reply from "./Replies/Reply.jsx";
+import ReplyList from "./Replies/ReplyList.jsx";
 
 export default function Comment({
   comment,
@@ -13,6 +14,9 @@ export default function Comment({
   const [replies, setReplies] = useState(comment.replies ?? []);
   const [error, setError] = useState("");
   const showReplyBox = replyCommentId === comment.id;
+  const [excludeReplies, setExcludeReplies] = useState(
+    comment?.replies?.map((reply) => reply.id) ?? [],
+  );
 
   const { handleLike } = useLike({
     likeableType: "comment",
@@ -90,6 +94,17 @@ export default function Comment({
             setReplyCommentId={setReplyCommentId}
           />
         )}
+        <div className="ms-4">
+          <ReplyList
+            comment={comment}
+            replyCommentId={replyCommentId}
+            setReplyCommentId={setReplyCommentId}
+            replies={replies}
+            setReplies={setReplies}
+            excludeReplies={excludeReplies}
+            setExcludeReplies={setExcludeReplies}
+          />
+        </div>
       </div>
     </div>
   );

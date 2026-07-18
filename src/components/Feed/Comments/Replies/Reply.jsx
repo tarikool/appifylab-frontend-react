@@ -3,10 +3,16 @@ import SubmitBtn from "./../SubmitBtn.jsx";
 import Error from "../../../Error.jsx";
 import { useSubmitReply } from "../../../../services/ReplyService.js";
 
-export default function Reply({ setReplies, commentId, setReplyCommentId }) {
+export default function Reply({
+  setReplies,
+  setExcludeReplies,
+  commentId,
+  setReplyCommentId,
+}) {
   const { body, setBody, error, handleSubmit } = useSubmitReply({
     commentId,
     setReplies,
+    setExcludeReplies,
     setReplyCommentId,
   });
 

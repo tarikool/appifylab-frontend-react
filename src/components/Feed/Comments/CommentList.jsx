@@ -3,19 +3,19 @@ import { getComments } from "../../../services/CommentService.js";
 import Comment from "./Comment.jsx";
 import CreateComment from "./CreateComment.jsx";
 
-export default function CommentSection({
+export default function CommentList({
   post,
   replyCommentId,
   setReplyCommentId,
 }) {
   const [comments, setComments] = useState(post.comments ?? []);
-  const [excludeComments, setExcludeComments] = useState(
+  const [staleComments, setStaleComments] = useState(
     post?.comments?.map((comment) => comment.id) ?? [],
   );
   const { loadMore, nextPageUrl } = getComments({
     postId: post.id,
     setComments,
-    excludeComments,
+    staleComments,
   });
 
   return (
@@ -24,7 +24,7 @@ export default function CommentSection({
         <CreateComment
           postId={post.id}
           setComments={setComments}
-          setExcludeComments={setExcludeComments}
+          setStaleComments={setStaleComments}
         />
       </div>
       <div className="_timline_comment_main">
@@ -43,7 +43,7 @@ export default function CommentSection({
           (comment) =>
             comment && (
               <Comment
-                key={comment.id}
+                key={comment.id + "-" + comment.replies_count}
                 comment={comment}
                 replyCommentId={replyCommentId}
                 setReplyCommentId={setReplyCommentId}
